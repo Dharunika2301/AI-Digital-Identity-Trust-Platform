@@ -1,0 +1,23 @@
+# Python dependencies
+venv/
+.venv/
+__pycache__/
+*.pyc
+
+# Environment variables
+.env
+.env.*
+
+# Biometric data and trained models
+**/dataset/
+**/registered_faces/
+**/unknown_faces/
+**/models/
+
+# Generated files
+attendance.csv
+*.xlsx
+*.pdf
+
+# IDE
+.vscode/
