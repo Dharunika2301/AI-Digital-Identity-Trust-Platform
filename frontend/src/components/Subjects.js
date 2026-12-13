@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import axios from "axios";
+import API_URL from "../config/api";
 
 function Subjects() {
 
@@ -21,7 +22,7 @@ function Subjects() {
 
     axios
       .get(
-        "http://127.0.0.1:5000/subjects"
+        `${API_URL}/subjects`
       )
       .then((response) => {
 
@@ -43,7 +44,7 @@ function Subjects() {
 
     axios
       .post(
-        "http://127.0.0.1:5000/add_subject",
+        `${API_URL}/add_subject`,
         {
           subject: service,
           department: accessLevel,
@@ -66,7 +67,7 @@ function Subjects() {
 
     axios
       .delete(
-        `http://127.0.0.1:5000/delete_subject/${serviceName}`
+        `${API_URL}/delete_subject/${encodeURIComponent(serviceName)}`
       )
       .then(() => {
 

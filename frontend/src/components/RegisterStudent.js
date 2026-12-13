@@ -1,4 +1,5 @@
 import { useState } from "react";
+import API_URL from "../config/api";
 
 function RegisterStudent() {
 
@@ -10,7 +11,7 @@ function RegisterStudent() {
   const registerIdentity = () => {
 
     fetch(
-      "http://127.0.0.1:5000/register_student",
+      `${API_URL}/register_student`,
       {
         method: "POST",
         headers: {

@@ -1,276 +1,287 @@
+
 import { useEffect, useState } from "react";
 import axios from "axios";
+import API_URL from "../config/api";
 
 function VerificationCenter() {
-
-  const [verification,
-    setVerification] =
-    useState(null);
+  const [verification, setVerification] = useState(null);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState("");
 
   useEffect(() => {
+    let isMounted = true;
 
-    const fetchVerification = () => {
+    const fetchVerification = async () => {
+      try {
+        const response = await axios.get(
+          `${API_URL}/latest_verification`
+        );
 
-      axios
-        .get(
-          "http://127.0.0.1:5000/latest_verification"
-        )
-        .then((response) => {
-
-          setVerification(
-            response.data
-          );
-
-        })
-        .catch((error) => {
-
-          console.log(error);
-
-        });
-
+        if (isMounted) {
+          setVerification(response.data);
+          setError("");
+          setLoading(false);
+        }
+      } catch (err) {
+        if (isMounted) {
+          setError("Unable to connect to the verification service.");
+          setLoading(false);
+          console.error("Verification fetch error:", err);
+        }
+      }
     };
 
     fetchVerification();
 
-    const interval =
-      setInterval(
-        fetchVerification,
-        3000
-      );
+    const interval = setInterval(fetchVerification, 3000);
 
-    return () =>
+    return () => {
+      isMounted = false;
       clearInterval(interval);
-
+    };
   }, []);
 
-  return (
+  const hasVerification =
+    verification &&
+    typeof verification === "object" &&
+    !Array.isArray(verification) &&
+    Object.keys(verification).length > 0;
 
+  const status = String(
+    verification?.status || ""
+  ).trim().toLowerCase();
+
+  const isGranted = [
+    "access granted",
+    "granted",
+    "approved"
+  ].includes(status);
+
+  const isDenied = [
+    "access denied",
+    "denied",
+    "rejected"
+  ].includes(status);
+
+  const statusColor = isGranted
+    ? "#22c55e"
+    : isDenied
+    ? "#ef4444"
+    : "#f59e0b";
+
+  const statusLabel = isGranted
+    ? "Access Granted"
+    : isDenied
+    ? "Access Denied"
+    : verification?.status || "Status Unknown";
+
+  const cardStyle = {
+    background: "rgba(255,255,255,0.08)",
+    backdropFilter: "blur(15px)",
+    border: "1px solid rgba(255,255,255,0.15)",
+    borderRadius: "15px",
+    padding: "25px"
+  };
+
+  return (
     <div
       style={{
         padding: "20px",
         color: "white"
       }}
     >
-
       <h1
         style={{
           color: "#60a5fa",
           marginBottom: "25px"
         }}
       >
-        🔍 Identity Verification Center
+        Identity Verification Center
       </h1>
 
-      {!verification ||
-      Object.keys(
-        verification
-      ).length === 0 ? (
-
+      {loading ? (
+        <div style={cardStyle}>
+          <h2>Loading Verification Details</h2>
+          <p>Connecting to the verification service...</p>
+        </div>
+      ) : error ? (
         <div
           style={{
-
-            background:
-              "rgba(255,255,255,0.08)",
-
-            backdropFilter:
-              "blur(15px)",
-
-            border:
-              "1px solid rgba(255,255,255,0.15)",
-
-            borderRadius: "15px",
-
-            padding: "25px",
-
-            maxWidth: "700px"
+            ...cardStyle,
+            border: "1px solid #ef4444"
           }}
         >
-
-          <h2>
-            ⏳ Waiting For Verification
+          <h2 style={{ color: "#ef4444" }}>
+            Connection Error
           </h2>
-
-          <p>
-            Face recognition engine
-            is waiting for a new
-            identity verification
-            request.
-          </p>
-
+          <p>{error}</p>
         </div>
-
+      ) : !hasVerification ? (
+        <div style={cardStyle}>
+          <h2>Waiting For Verification</h2>
+          <p>
+            The face recognition system is waiting for
+            a new identity verification request.
+          </p>
+        </div>
       ) : (
-
         <>
-
-          {/* Identity Card */}
+          {/* Identity Details and Status */}
 
           <div
-  style={{
-    display: "flex",
-    gap: "25px",
-    marginBottom: "25px",
-    alignItems: "stretch"
-  }}
->
+            style={{
+              display: "flex",
+              flexWrap: "wrap",
+              gap: "25px",
+              marginBottom: "25px"
+            }}
+          >
+            <div
+              style={{
+                ...cardStyle,
+                flex: "2 1 300px"
+              }}
+            >
+              <h2 style={{ color: "#60a5fa" }}>
+                Identity Details
+              </h2>
 
-  {/* Identity Card */}
+              <p>
+                <b>Identity:</b>{" "}
+                {verification.identity || "Not available"}
+              </p>
 
-  <div
-    style={{
-      background: "rgba(255,255,255,0.08)",
-      backdropFilter: "blur(15px)",
-      border: "1px solid rgba(255,255,255,0.15)",
-      borderRadius: "15px",
-      padding: "25px",
-      flex: 2
-    }}
-  >
+              <p>
+                <b>Role:</b>{" "}
+                {verification.role || "Not available"}
+              </p>
 
-    <h2
-      style={{
-        color: "#60a5fa"
-      }}
-    >
-      👤 Identity Details
-    </h2>
+              <p>
+                <b>Requested Service:</b>{" "}
+                {verification.service || "Not available"}
+              </p>
 
-    <p>
-      <b>Identity:</b>{" "}
-      {verification.identity}
-    </p>
+              <p>
+                <b>Date:</b>{" "}
+                {verification.date || "Not available"}
+              </p>
 
-    <p>
-      <b>Role:</b>{" "}
-      {verification.role}
-    </p>
+              <p>
+                <b>Time:</b>{" "}
+                {verification.time || "Not available"}
+              </p>
 
-    <p>
-      <b>Requested Service:</b>{" "}
-      {verification.service}
-    </p>
+              <p>
+                <b>Verification Status:</b>{" "}
+                <span
+                  style={{
+                    color: statusColor,
+                    fontWeight: "bold"
+                  }}
+                >
+                  {statusLabel}
+                </span>
+              </p>
+            </div>
 
-    <p>
-      <b>Status:</b>{" "}
-      <span
-        style={{
-          color: "#22c55e",
-          fontWeight: "bold"
-        }}
-      >
-        ✅ {verification.status}
-      </span>
-    </p>
+            {/* Actual Status Indicator */}
 
-  </div>
+            <div
+              style={{
+                ...cardStyle,
+                flex: "1 1 220px",
+                textAlign: "center"
+              }}
+            >
+              <h2 style={{ color: "#60a5fa" }}>
+                Access Status
+              </h2>
 
-  {/* Trust Score */}
+              <div
+                style={{
+                  width: "120px",
+                  height: "120px",
+                  borderRadius: "50%",
+                  border: `5px solid ${statusColor}`,
+                  display: "flex",
+                  alignItems: "center",
+                  justifyContent: "center",
+                  margin: "20px auto",
+                  fontSize: "17px",
+                  fontWeight: "bold",
+                  color: statusColor
+                }}
+              >
+                {isGranted
+                  ? "GRANTED"
+                  : isDenied
+                  ? "DENIED"
+                  : "UNKNOWN"}
+              </div>
 
-  <div
-    style={{
-      background: "rgba(255,255,255,0.08)",
-      backdropFilter: "blur(15px)",
-      border: "1px solid rgba(255,255,255,0.15)",
-      borderRadius: "15px",
-      padding: "25px",
-      flex: 1,
-      textAlign: "center"
-    }}
-  >
+              <p style={{ color: statusColor }}>
+                {statusLabel}
+              </p>
 
-    <h2
-      style={{
-        color: "#60a5fa"
-      }}
-    >
-      🛡 Trust Score
-    </h2>
-
-    <div
-      style={{
-        width: "120px",
-        height: "120px",
-        borderRadius: "50%",
-        background: "#22c55e",
-        display: "flex",
-        alignItems: "center",
-        justifyContent: "center",
-        fontSize: "32px",
-        fontWeight: "bold",
-        margin: "20px auto"
-      }}
-    >
-      100
-    </div>
-
-    <p>
-      Identity is highly trusted
-      and verified.
-    </p>
-
-  </div>
-
-</div>
+              <p style={{ fontSize: "13px", opacity: 0.8 }}>
+                Based on the latest recorded verification status.
+              </p>
+            </div>
+          </div>
 
           {/* Access Decision */}
 
-         <div
-  style={{
-    background:
-      "rgba(34,197,94,0.15)",
-
-    border:
-      "1px solid rgba(34,197,94,0.4)",
-
-    borderRadius: "15px",
-
-    padding: "30px",
-
-    width: "100%",
-
-    boxShadow:
-      "0 8px 32px rgba(0,0,0,0.3)"
-  }}
->
-
-            <h2
+          <div
             style={{
-        color: "#60a5fa"
-      }}>
-              🔐 Access Decision
+              ...cardStyle,
+              border: `1px solid ${statusColor}`,
+              background: isGranted
+                ? "rgba(34,197,94,0.12)"
+                : isDenied
+                ? "rgba(239,68,68,0.12)"
+                : "rgba(245,158,11,0.12)"
+            }}
+          >
+            <h2 style={{ color: "#60a5fa" }}>
+              Access Decision
             </h2>
 
-            <p>
-              ✅ Identity verified
-              using facial
-              recognition.
-            </p>
-
-            <p>
-              ✅ Permission check
-              completed.
-            </p>
-
-            <p>
-              ✅ Access granted to
-              requested service.
-            </p>
-
-            <p>
-              ✅ Trust score
-              requirement passed.
-            </p>
-
+            {isGranted ? (
+              <>
+                <p style={{ color: "#22c55e" }}>
+                  Identity verification was recorded as successful.
+                </p>
+                <p>
+                  Access was granted for{" "}
+                  <b>{verification.service || "the requested service"}</b>.
+                </p>
+              </>
+            ) : isDenied ? (
+              <>
+                <p style={{ color: "#ef4444" }}>
+                  Identity verification was recorded as denied.
+                </p>
+                <p>
+                  Access was denied for{" "}
+                  <b>{verification.service || "the requested service"}</b>.
+                </p>
+              </>
+            ) : (
+              <>
+                <p style={{ color: "#f59e0b" }}>
+                  The recorded verification status is not recognized
+                  as a grant or denial.
+                </p>
+                <p>
+                  Do not treat this record as an approved access decision.
+                </p>
+              </>
+            )}
           </div>
-
         </>
-
       )}
-
     </div>
-
   );
-
 }
 
 export default VerificationCenter;

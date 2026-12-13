@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import axios from "axios";
+import API_URL from "../config/api";
 
 function Assignment() {
 
@@ -29,7 +30,7 @@ function Assignment() {
 
     axios
       .get(
-        "http://127.0.0.1:5000/subjects"
+        `${API_URL}/subjects`
       )
       .then((response) => {
 
@@ -45,7 +46,7 @@ function Assignment() {
 
     axios
       .get(
-        "http://127.0.0.1:5000/assignments"
+        `${API_URL}/assignments`
       )
       .then((response) => {
 
@@ -74,7 +75,7 @@ function Assignment() {
 
     axios
       .post(
-        "http://127.0.0.1:5000/assign_subject",
+        `${API_URL}/assign_subject`,
         {
           faculty:
             selectedRole,

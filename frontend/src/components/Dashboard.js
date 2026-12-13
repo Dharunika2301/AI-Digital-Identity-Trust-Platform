@@ -4,6 +4,7 @@ import AttendanceChart from "./AttendanceChart";
 import RegisterStudent from "./RegisterStudent";
 import AttendanceTrend from "./AttendanceTrend";
 import { motion } from "framer-motion";
+import API_URL from "../config/api";
 
 function Dashboard() {
 
@@ -20,7 +21,7 @@ function Dashboard() {
 
   axios
     .delete(
-      `http://127.0.0.1:5000/delete_attendance/${id}`
+      `${API_URL}/delete_attendance/${id}`
     )
     .then(() => {
 
@@ -54,7 +55,7 @@ function Dashboard() {
 
     axios
       .delete(
-        `http://127.0.0.1:5000/delete_unknown/${filename}`
+        `${API_URL}/delete_unknown/${filename}`
       )
       .then(() => {
 
@@ -100,7 +101,7 @@ useEffect(() => {
 
     axios
       .get(
-        "http://127.0.0.1:5000/attendance"
+        `${API_URL}/attendance`
       )
       .then((response) => {
         setAttendance(
@@ -128,7 +129,7 @@ useEffect(() => {
     const fetchData = () => {
 
       axios
-        .get("http://127.0.0.1:5000/attendance")
+        .get(`${API_URL}/attendance`)
         .then((response) => {
           setAttendance(response.data);
         })
@@ -137,7 +138,7 @@ useEffect(() => {
         });
         axios
   .get(
-    "http://127.0.0.1:5000/low_attendance"
+    `${API_URL}/low_attendance`
   )
   .then((response) => {
     setLowAttendance(
@@ -149,7 +150,7 @@ useEffect(() => {
   });
 
       axios
-        .get("http://127.0.0.1:5000/unknown_faces")
+        .get(`${API_URL}/unknown_faces`)
         .then((response) => {
           setUnknownFaces(response.data);
         })
@@ -157,7 +158,7 @@ useEffect(() => {
           console.log(error);
         });
         axios
-  .get("http://127.0.0.1:5000/students")
+  .get(`${API_URL}/students`)
   .then((response) => {
     setStudents(response.data);
   })
@@ -307,7 +308,7 @@ const totalRegisteredStudents =
   <button
     onClick={() =>
       window.open(
-        "http://127.0.0.1:5000/export_excel",
+        `${API_URL}/export_excel`,
         "_blank"
       )
     }
@@ -329,7 +330,7 @@ const totalRegisteredStudents =
   <button
     onClick={() =>
       window.open(
-        "http://127.0.0.1:5000/export_pdf",
+        `${API_URL}/export_pdf`,
         "_blank"
       )
     }
@@ -887,8 +888,7 @@ const totalRegisteredStudents =
               <td style={{ padding: "10px" }}>
   <img
     src={
-      "http://127.0.0.1:5000/unknown_image/" +
-      item.image.split("/").pop()
+      `${API_URL}/unknown_image/${item.image.split("/").pop()}`
     }
     alt="Unknown Face"
     width="120"

@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import axios from "axios";
+import API_URL from "../config/api";
 
 function StudentProfile({
   student,
@@ -16,7 +17,7 @@ function StudentProfile({
 
     axios
       .get(
-        `http://127.0.0.1:5000/student_attendance/${student.name}`
+        `${API_URL}/student_attendance/${encodeURIComponent(student.name)}`
       )
       .then((response) => {
 

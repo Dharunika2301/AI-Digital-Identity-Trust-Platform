@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import axios from "axios";
+import API_URL from "../config/api";
 
 function Students({ onViewProfile }) {
 
@@ -10,7 +11,7 @@ function Students({ onViewProfile }) {
 
     axios
       .get(
-        "http://127.0.0.1:5000/students"
+        `${API_URL}/students`
       )
       .then((response) => {
 
@@ -47,7 +48,7 @@ function Students({ onViewProfile }) {
 
     axios
       .delete(
-        `http://127.0.0.1:5000/delete_student/${identityName}`
+         `${API_URL}/delete_student/${encodeURIComponent(identityName)}`
       )
       .then(() => {
 

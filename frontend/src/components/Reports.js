@@ -1,4 +1,5 @@
 import React from "react";
+import API_URL from "../config/api";
 
 function Reports() {
 
@@ -72,7 +73,7 @@ function Reports() {
           <button
             onClick={() =>
               window.open(
-                "http://127.0.0.1:5000/export_excel",
+                 `${API_URL}/export_excel`,
                 "_blank"
               )
             }
@@ -120,7 +121,7 @@ function Reports() {
           <button
             onClick={() =>
               window.open(
-                "http://127.0.0.1:5000/export_pdf",
+                `${API_URL}/export_pdf`,
                 "_blank"
               )
             }
