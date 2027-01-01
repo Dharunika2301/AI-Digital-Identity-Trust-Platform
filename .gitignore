@@ -21,3 +21,6 @@ attendance.csv
 
 # IDE
 .vscode/
+
+# Biometric validation images
+ai-service/validation/
