@@ -1,0 +1,16 @@
+{
+  "files": {
+    "main.css": "/AI-Digital-Identity-Trust-Platform/static/css/main.efeaabbf.css",
+    "main.js": "/AI-Digital-Identity-Trust-Platform/static/js/main.22f921a7.js",
+    "static/js/795.4b0770b8.chunk.js": "/AI-Digital-Identity-Trust-Platform/static/js/795.4b0770b8.chunk.js",
+    "static/js/206.a80894a5.chunk.js": "/AI-Digital-Identity-Trust-Platform/static/js/206.a80894a5.chunk.js",
+    "static/js/52.4caabcbd.chunk.js": "/AI-Digital-Identity-Trust-Platform/static/js/52.4caabcbd.chunk.js",
+    "static/js/82.47bdf97f.chunk.js": "/AI-Digital-Identity-Trust-Platform/static/js/82.47bdf97f.chunk.js",
+    "static/js/239.6f1a4f28.chunk.js": "/AI-Digital-Identity-Trust-Platform/static/js/239.6f1a4f28.chunk.js",
+    "index.html": "/AI-Digital-Identity-Trust-Platform/index.html"
+  },
+  "entrypoints": [
+    "static/css/main.efeaabbf.css",
+    "static/js/main.22f921a7.js"
+  ]
+}

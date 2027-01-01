@@ -1,0 +1,324 @@
+.portfolio-layout {
+  display: flex;
+  min-height: 100vh;
+}
+
+.portfolio-nav {
+  position: fixed;
+  z-index: 1000;
+  inset: 0 auto 0 0;
+  width: 250px;
+  padding: 20px;
+  overflow: auto;
+  color: #fff;
+  background: rgba(15, 23, 42, 0.96);
+  border-right: 1px solid #334155;
+  box-shadow: 2px 0 20px #02061766;
+}
+
+.portfolio-brand {
+  font-size: 1.4rem;
+  font-weight: 700;
+  margin: 0 0 24px;
+}
+
+.portfolio-nav-button {
+  display: block;
+  width: 100%;
+  text-align: left;
+  padding: 10px 12px;
+  margin-bottom: 8px;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  color: #e2e8f0;
+  background: #1e293b;
+}
+
+.portfolio-nav-button:hover,
+.portfolio-nav-button[aria-current="page"] {
+  color: #fff;
+  background: #1e3a78;
+  border-color: #60a5fa;
+}
+
+.portfolio-main {
+  flex: 1;
+  min-width: 0;
+  margin-left: 250px;
+  padding: 24px;
+}
+
+.portfolio-banner {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 20px;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 16px;
+  color: #e0f2fe;
+  background: #102342;
+  border: 1px solid #2563a5;
+  border-radius: 10px;
+}
+
+@media (max-width: 820px) {
+  .portfolio-layout { display: block; }
+  .portfolio-nav {
+    position: relative;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    width: auto;
+    padding: 12px;
+    border-right: 0;
+    border-bottom: 1px solid #334155;
+  }
+  .portfolio-brand { width: 100%; margin-bottom: 6px; }
+  .portfolio-nav-button { width: auto; margin: 0; }
+  .portfolio-main { margin-left: 0; padding: 12px; }
+  .portfolio-main table { display: block; overflow-x: auto; }
+  .portfolio-main input,
+  .portfolio-main select { max-width: 100%; }
+}
+
+body {
+  margin: 0;
+
+  font-family: "Poppins", sans-serif;
+
+  background: linear-gradient(
+    -45deg,
+    #0f172a,
+    #1e293b,
+    #0f172a,
+    #2563eb
+  );
+
+  background-size: 400% 400%;
+
+  animation:
+    gradientMove 15s ease infinite;
+
+  color: white;
+
+  overflow-x: hidden;
+
+  min-height: 100vh;
+}
+
+@keyframes gradientMove {
+
+  0% {
+    background-position: 0% 50%;
+  }
+
+  50% {
+    background-position: 100% 50%;
+  }
+
+  100% {
+    background-position: 0% 50%;
+  }
+
+}
+
+@keyframes float {
+
+  0% {
+    transform:
+      translateY(0px)
+      translateX(0px);
+  }
+
+  25% {
+    transform:
+      translateY(-30px)
+      translateX(10px);
+  }
+
+  50% {
+    transform:
+      translateY(-60px)
+      translateX(-10px);
+  }
+
+  75% {
+    transform:
+      translateY(-30px)
+      translateX(10px);
+  }
+
+  100% {
+    transform:
+      translateY(0px)
+      translateX(0px);
+  }
+
+}
+
+.glass-card {
+
+  background: rgba(
+    255,
+    255,
+    255,
+    0.08
+  );
+
+  backdrop-filter: blur(12px);
+
+  -webkit-backdrop-filter: blur(12px);
+
+  border: 1px solid rgba(
+    255,
+    255,
+    255,
+    0.15
+  );
+
+  border-radius: 15px;
+
+  box-shadow:
+    0 8px 32px rgba(
+      0,
+      0,
+      0,
+      0.3
+    );
+
+  transition: 0.3s;
+}
+
+.glass-card:hover {
+
+  transform:
+    translateY(-5px);
+
+  box-shadow:
+    0 12px 35px rgba(
+      0,
+      0,
+      0,
+      0.4
+    );
+}
+
+.sidebar-button {
+
+  width: 100%;
+
+  padding: 12px;
+
+  margin-bottom: 12px;
+
+  border: none;
+
+  border-radius: 10px;
+
+  cursor: pointer;
+
+  font-size: 16px;
+
+  transition: 0.3s;
+
+  background: rgba(
+    255,
+    255,
+    255,
+    0.15
+  );
+
+  color: white;
+
+  backdrop-filter: blur(10px);
+}
+
+.sidebar-button:hover {
+
+  transform:
+    translateX(8px);
+
+  background: rgba(
+    255,
+    255,
+    255,
+    0.25
+  );
+}
+
+.sidebar-button:active {
+
+  transform:
+    scale(0.97);
+}
+
+::-webkit-scrollbar {
+
+  width: 10px;
+}
+
+::-webkit-scrollbar-track {
+
+  background: #0f172a;
+}
+
+::-webkit-scrollbar-thumb {
+
+  background: #3b82f6;
+
+  border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+
+  background: #60a5fa;
+}
+.background-glow {
+
+  position: fixed;
+
+  width: 500px;
+
+  height: 500px;
+
+  border-radius: 50%;
+
+  filter: blur(120px);
+
+  opacity: 0.3;
+
+  animation: moveGlow 15s infinite alternate;
+
+  z-index: -1;
+}
+
+.glow1 {
+
+  background: #2563eb;
+
+  top: -100px;
+
+  left: -100px;
+}
+
+.glow2 {
+
+  background: #06b6d4;
+
+  bottom: -100px;
+
+  right: -100px;
+}
+
+@keyframes moveGlow {
+
+  from {
+    transform:
+      translate(0px, 0px);
+  }
+
+  to {
+    transform:
+      translate(150px, 100px);
+  }
+}
